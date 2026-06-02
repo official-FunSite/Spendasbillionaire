@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spend Mark Juckerberg's Money</title>
+<style>
+:root{
+  --primary:#00ff85;--primary-dark:#00cc6a;
+  --danger:#ff3131;--danger-dark:#d91f1f;
+  --muted:#94a3b8;
+  --info:#00d9ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:#08111f;border-radius:20px;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#00ff85,#00c96b);border-radius:20px;border:2px solid #08111f;}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ff3131,#d91f1f);}
+body{background:radial-gradient(circle at top,#0f172a 0%,#050816 65%);color:#fff;font-family:Arial,Helvetica,sans-serif;padding:20px;}
+.container{max-width:1600px;margin:auto;}
+
+/* AD SENSE PLACEHOLDERS */
+.ad-slot{width:100%;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.2);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;overflow:hidden;}
+.ad-top{height:90px;}
+.ad-mid{height:120px;}
+.ad-bottom{height:250px;}
+
+header{background:linear-gradient(180deg,rgba(17,24,39,.96),rgba(10,15,25,.96));border:1px solid rgba(0,255,133,.15);border-radius:24px;padding:40px 25px;text-align:center;margin-bottom:22px;backdrop-filter:blur(10px);}
+.profile-pic{width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid var(--primary);box-shadow:0 0 20px rgba(0,255,133,.7),0 0 45px rgba(0,255,133,.25);transition:.3s;}
+.profile-pic:hover{transform:scale(1.06);}
+h1{margin-top:18px;font-size:42px;color:var(--primary);text-shadow:0 0 10px rgba(0,255,133,.7),0 0 28px rgba(0,255,133,.35);}
+header p{margin-top:10px;color:var(--muted);font-size:17px;}
+
+/* BANK BAR */
+.bank-bar{position:sticky;top:10px;z-index:999;background:linear-gradient(90deg,#00ff85,#00d9ff);color:#001018;font-size:38px;font-weight:900;text-align:center;padding:22px;border-radius:20px;margin-bottom:24px;box-shadow:0 0 20px rgba(0,255,133,.45),0 12px 40px rgba(0,255,133,.25);transition:background .3s;}
+.bank-bar.danger{background:linear-gradient(90deg,#ff3131,#ff6b6b);color:#fff;}
+
+.utility-bar{background:linear-gradient(180deg,rgba(17,24,39,.96),rgba(10,15,25,.96));border:1px solid rgba(0,255,133,.12);border-radius:20px;padding:20px;margin-bottom:28px;}
+.search-box input{width:100%;padding:16px;border-radius:14px;border:1px solid #1f2937;background:#09111f;color:#fff;font-size:16px;transition:.25s;}
+.search-box input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 15px rgba(0,255,133,.2);}
+.filter-buttons{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#00ff85 #08111f;}
+.filter-buttons::-webkit-scrollbar{height:8px;}
+.filter-buttons::-webkit-scrollbar-track{background:#08111f;border-radius:20px;}
+.filter-buttons::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#00ff85,#00d9ff);border-radius:20px;}
+.filter-btn{border:1px solid #1f2937;padding:12px 18px;border-radius:12px;background:#0b1220;color:var(--muted);cursor:pointer;font-weight:700;transition:.25s;white-space:nowrap;flex-shrink:0;}
+.filter-btn:hover{color:#fff;border-color:var(--primary);}
+.filter-btn.active{background:var(--primary);color:#000;border-color:var(--primary);box-shadow:0 0 18px rgba(0,255,133,.45);}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-bottom:30px;}
+
+/* CARD */
+.card{background:linear-gradient(180deg,#111827,#0b1220);border:1px solid rgba(255,255,255,.05);border-radius:22px;overflow:hidden;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35);position:relative;}
+.card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:0 0 20px rgba(0,255,133,.15),0 12px 35px rgba(0,0,0,.45);}
+
+/* IMAGE */
+.item-img{width:100%;height:220px;overflow:hidden;position:relative;}
+.item-img img{width:100%;height:100%;object-fit:cover;transition:.35s;display:block;}
+.card:hover .item-img img{transform:scale(1.08);}
+
+/* OWNED BADGE */
+.owned-badge{position:absolute;top:10px;right:10px;background:#fff;color:#000;font-weight:900;font-size:15px;padding:4px 12px;border-radius:30px;display:none;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+.owned-badge.visible{display:block;}
+
+.item-content{padding:18px;}
+.item-name{font-size:20px;font-weight:800;margin-bottom:8px;}
+.item-price{color:var(--primary);font-size:22px;font-weight:900;margin-bottom:4px;text-shadow:0 0 10px rgba(0,255,133,.35);}
+.item-price-full{color:#94a3b8;font-size:13px;margin-bottom:16px;}
+
+/* BUTTONS */
+.action-buttons{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;}
+.btn{border:none;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;transition:.25s;font-size:15px;}
+.btn-buy{background:var(--primary);color:#000;}
+.btn-buy:hover{background:var(--primary-dark);box-shadow:0 0 15px rgba(0,255,133,.35);}
+.btn-return{background:var(--danger);color:#fff;}
+.btn-return:hover{background:var(--danger-dark);box-shadow:0 0 15px rgba(255,49,49,.35);}
+.count-input{width:80px;text-align:center;background:#fff;border:2px solid #fff;padding:12px 6px;border-radius:12px;color:#000;font-weight:900;font-size:17px;appearance:textfield;}
+.count-input::-webkit-outer-spin-button,.count-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.no-results{text-align:center;color:var(--muted);font-size:22px;padding:60px 20px;grid-column:1/-1;}
+
+/* BILL */
+.bill-section{margin-bottom:30px;background:linear-gradient(180deg,rgba(17,24,39,.98),rgba(10,15,25,.98));border:1px solid rgba(0,255,133,.2);border-radius:24px;padding:36px;}
+.bill-section h2{color:var(--primary);font-size:32px;margin-bottom:6px;text-shadow:0 0 10px rgba(0,255,133,.5);}
+.bill-section p.bill-sub{color:var(--muted);font-size:15px;margin-bottom:28px;}
+.bill-empty{color:var(--muted);font-size:18px;text-align:center;padding:30px 0;}
+
+/* RESPONSIVE BILL WRAPPER FIX */
+.bill-responsive-wrap{width:100%;overflow-x:auto;margin-top:15px;-webkit-overflow-scrolling:touch;}
+.bill-table{width:100%;border-collapse:collapse;min-width:500px;} 
+.bill-table th{text-align:left;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;border-bottom:1px solid #1e293b;}
+.bill-table td{padding:14px;border-bottom:1px solid #0f1a2a;font-size:15px;vertical-align:middle;}
+.bill-table tr:last-child td{border-bottom:none;}
+.bill-thumb{width:52px;height:52px;object-fit:cover;border-radius:10px;display:block;background:#111;}
+.bill-item-name{font-weight:700;font-size:16px;}
+.bill-item-unit{color:var(--muted);font-size:13px;margin-top:2px;}
+.bill-qty{color:#fff;font-weight:700;}
+.bill-total-cell{color:var(--primary);font-weight:900;font-size:17px;}
+.bill-grand{background:linear-gradient(90deg,rgba(0,255,133,.08),transparent);border-radius:14px;margin-top:20px;padding:20px 14px;display:flex;justify-content:space-between;align-items:center;gap:15px;}
+.bill-grand-label{font-size:20px;font-weight:800;color:#fff;}
+.bill-grand-value{font-size:28px;font-weight:900;color:var(--primary);text-shadow:0 0 12px rgba(0,255,133,.4);word-break:break-all;}
+
+.seo-footer{background:#0b1220;border-top:1px solid #1f2937;padding:30px;border-radius:20px;margin-bottom:30px;text-align:center;}
+.seo-footer p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:8px;}
+.seo-footer a{color:#00d9ff;text-decoration:none;margin:0 10px;}
+.seo-footer a:hover{text-decoration:underline;}
+
+/* ADVANCED SCREEN-SIZE BREAKPOINTS */
+@media(max-width:700px){
+  body{padding:10px;}
+  header{padding:25px 15px;}
+  .profile-pic{width:100px;height:100px;}
+  h1{font-size:26px;}
+  .bank-bar{font-size:22px;padding:16px;top:5px;}
+  .utility-bar{padding:12px;}
+  .grid{grid-template-columns:1fr;gap:16px;}
+  .bill-section{padding:20px 14px;}
+  .bill-section h2{font-size:24px;}
+  .bill-grand{flex-direction:column;align-items:flex-start;gap:8px;}
+  .bill-grand-value{font-size:24px;}
+}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <img class="profile-pic" src="data:image/jpeg;base64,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" loading="lazy">
+  <h1>Spend Bill Gates's Money</h1>
+  <p>How fast you can spend all the $170,000,000,000 ✔</p>
+</header>
+
+<div class="bank-bar" id="bank">$170,000,000,000</div>
+
+<div class="utility-bar">
+  <div class="search-box" style="display: flex; gap: 10px; margin-bottom: 18px;">
+    <input type="text" id="search-input" placeholder="🔍 Search all items across every category..." oninput="filterItems()" style="margin-bottom: 0; flex-grow: 1;">
+    <button class="btn btn-return" onclick="resetSimulation()" title="Reset Wallet" style="padding: 0 20px; font-size: 16px; display: flex; align-items: center; gap: 8px; white-space: nowrap;">
+      🔄 Reset
+    </button>
+  </div>
+  <div class="filter-buttons" id="filter-bar">
+    <button class="filter-btn active" onclick="changeCategory('mostbuy',this)">🔥 Most popular</button>
+    <button class="filter-btn" onclick="changeCategory('gaming',this)">🎮 Gaming</button>
+    <button class="filter-btn" onclick="changeCategory('property',this)">🏠 Property</button>
+    <button class="filter-btn" onclick="changeCategory('vehicle',this)">🚗 Vehicle</button>
+    <button class="filter-btn" onclick="changeCategory('acquisitions',this)">🏢 Acquisitions</button>
+    <button class="filter-btn" onclick="changeCategory('world',this)">🌍 World</button>
+    <button class="filter-btn" onclick="changeCategory('service',this)">💼 Services</button>
+    <button class="filter-btn" onclick="changeCategory('wasting',this)">❓</button>
+  </div>
+</div>
+
+<div class="grid" id="inventory-grid"></div>
+
+<div class="bill-section">
+  <h2>🧾 Your Bill</h2>
+  <p class="bill-sub">Everything you've purchased so far</p>
+  <div id="bill-body"><div class="bill-empty">Nothing bought yet. Start spending! 💸</div></div>
+</div>
+
+<footer class="seo-footer">
+  <p>&copy; 2026 Spend As Billionaire. All Rights Reserved.</p>
+  <p><small>Disclaimer: This is a parody/simulation tool and is not affiliated with Billionaires or any brands listed.</small></p>
+</footer>
+
+</div>
+
+<script>
+const TOTAL = 170000000000;
+let balance = TOTAL;
+let currentCategory = "mostbuy";
+let searchQuery = "";
+
+const ownedQuantities = {};
+
+const items = [
+  // CATEGORY: MOST POPULAR
+  {id: 1, name: "Designer Clothing", price: 2500, category: "mostbuy", img: "https://plus.unsplash.com/premium_photo-1671198905435-20f8d166efb2?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 2, name: "In-ground Swimming Pool", price: 55000, category: "mostbuy", img: "https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHN3aW1taW5nJTIwcG9vbHxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 3, name: "Luxury Mansions", price: 15000000, category: "mostbuy", img: "https://images.unsplash.com/photo-1566908829550-e6551b00979b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 4, name: "Rolex Watch", price: 18000, category: "mostbuy", img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80"},
+  {id: 5, name: "Bugatti Chiron", price: 3300000, category: "mostbuy", img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YnVnZ2F0aSUyMGNoaXJvbnxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 6, name: "Army Hardware", price: 650000, category: "mostbuy", img: "https://plus.unsplash.com/premium_photo-1661875576496-01a57a1f13a6?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 7, name: "Private Island", price: 20000000, category: "mostbuy", img: "https://images.unsplash.com/photo-1545579133-99bb5ab189bd?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 8, name: "Netflix (1 Year)", price: 250, category: "mostbuy", img: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=800&q=80"},
+  {id: 9, name: "World Tour", price: 100000, category: "mostbuy", img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&auto=format&fit=crop&q=60"},
+  {id: 10, name: "Investment (5 year)", price: 1000000, category: "mostbuy", img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80"},
+  {id: 11, name: "iPhone 17 Pro", price: 1200, category: "mostbuy", img: "https://images.unsplash.com/photo-1759588071781-2c3ba9128497?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aVBob25lJTIwMTclMjBQcm98ZW58MHx8MHx8fDA%3D"},
+  {id: 12, name: "Prime Subscription (1 Year)", price: 150, category: "mostbuy", img: "https://images.unsplash.com/photo-1643208589888-23447d7e747f?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+
+  // CATEGORY: GAMING
+  {id: 13, name: "Ultimate Gaming PC", price: 6000, category: "gaming", img: "https://images.unsplash.com/photo-1626218174358-7769486c4b79?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 14, name: "PS5 Console", price: 500, category: "gaming", img: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHMlMjA1fGVufDB8fDB8fHww"},
+  {id: 15, name: "Meta Quest", price: 500, category: "gaming", img: "https://images.unsplash.com/photo-1653158861306-e5b3804f6115?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fG1ldGElMjBxdWVzdCUyMDN8ZW58MHx8MHx8fDA%3D"},
+  {id: 16, name: "Nintendo Switch", price: 350, category: "gaming", img: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 17, name: "Xbox Series X", price: 500, category: "gaming", img: "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8WGJveCUyMFNlcmllcyUyMFh8ZW58MHx8MHx8fDA%3D"},
+  {id: 18, name: "Full Gaming Room Setup", price: 20000, category: "gaming", img: "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z2FtaW5nJTIwcm9vbXxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 19, name: "Pro Sim Racing Rig", price: 3000, category: "gaming", img: "https://images.pexels.com/photos/28993071/pexels-photo-28993071.jpeg"},
+  {id: 20, name: "Xbox Pass (5 Year)", price: 900, category: "gaming", img: "https://images.pexels.com/photos/8947923/pexels-photo-8947923.jpeg"},
+
+  // CATEGORY: PROPERTY
+  {id: 21, name: "1 Acre of Land", price: 150000, category: "property", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"},
+  {id: 22, name: "Small Business Venture", price: 250000, category: "property", img: "https://plus.unsplash.com/premium_photo-1661772661721-b16346fe5b0f?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 23, name: "Automotive Factory", price: 500000000, category: "property", img: "https://plus.unsplash.com/premium_photo-1682144905331-6d73d9d6ccc3?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 24, name: "Skyscraper", price: 800000000, category: "property", img: "https://images.unsplash.com/photo-1443527394413-4b820fd08dde?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8U2t5c2NyYXBlcnxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 25, name: "Private Jet", price: 15000000, category: "property", img: "https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8amV0fGVufDB8fDB8fHww"},
+  {id: 26, name: "Movie Production Budget", price: 100000000, category: "property", img: "https://plus.unsplash.com/premium_photo-1682125771198-f7cbed7cb868?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 27, name: "Private Garage", price: 250000, category: "property", img: "https://plus.unsplash.com/premium_photo-1673886205989-24c637783c60?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 28, name: "Private Garden", price: 50000, category: "property", img: "https://images.unsplash.com/photo-1594498653385-d5172c532c00?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Z2FyZGVufGVufDB8fDB8fHww"},
+
+  // CATEGORY: VEHICLE
+  {id: 29, name: "Mustang GT", price: 45000, category: "vehicle", img: "https://images.unsplash.com/photo-1581650107963-3e8c1f48241b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"},
+  {id: 30, name: "Classic Ferrari", price: 1000000, category: "vehicle", img: "https://images.unsplash.com/photo-1629323487410-c1abe62ea9ba?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZmVycmFyaSUyMGY0MHxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 31, name: "Lamborghini", price: 300000, category: "vehicle", img: "https://images.unsplash.com/photo-1694575341005-10a3e9400a58?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fExhbWJvcmdoaW5pJTIwQXZlbnRhZG9yfGVufDB8fDB8fHww"},
+  {id: 32, name: "Porsche 911", price: 120000, category: "vehicle", img: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop&q=80"},
+  {id: 33, name: "McLaren Supercar", price: 300000, category: "vehicle", img: "https://images.unsplash.com/photo-1615394695852-da39a8df9bf1?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fE1jTGFyZW4lMjBQMXxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 34, name: "Aston Martin", price: 200000, category: "vehicle", img: "https://images.unsplash.com/photo-1618486613525-c694bf152b2c?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8QXN0b24lMjBNYXJ0aW4lMjBEQjV8ZW58MHx8MHx8fDA%3D"},
+  {id: 35, name: "Rolls-Royce", price: 400000, category: "vehicle", img: "https://images.unsplash.com/photo-1728458664282-0d028d4941f5?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fFJvbGxzLVJveWNlJTIwUGhhbnRvbXxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 36, name: "BMW M5", price: 110000, category: "vehicle", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&auto=format&fit=crop&q=80"},
+  {id: 37, name: "Mercedes G-Wagon", price: 150000, category: "vehicle", img: "https://images.unsplash.com/photo-1648413653877-ade5eefd2f1b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZyUyMHdhZ29ufGVufDB8fDB8fHww"},
+  {id: 38, name: "Lamborghini Countach", price: 2500000, category: "vehicle", img: "https://images.unsplash.com/photo-1696581081898-a20a9443696f?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fExhbWJvcmdoaW5pJTIwQ291bnRhY2h8ZW58MHx8MHx8fDA%3D"},
+  {id: 39, name: "Koenigsegg Jesko", price: 3000000, category: "vehicle", img: "https://images.unsplash.com/photo-1596906673164-fffb05b8333d?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8S29lbmlnc2VnZyUyMEplc2tvfGVufDB8fDB8fHww"},
+  {id: 40, name: "Cruise Ship", price: 500000000, category: "vehicle", img: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=400&auto=format&fit=crop&q=60"},
+
+  // CATEGORY: ACQUISITIONS
+  {id: 41, name: "Buy Burj Khalifa", price: 15000000000, category: "acquisitions", img: "https://images.unsplash.com/photo-1583759604327-f9dcd23499d5?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGJ1cmolMjBraGFsaWZhfGVufDB8fDB8fHww"},
+  {id: 42, name: "Buy Bitcoin", price: 95000, category: "acquisitions", img: "https://images.unsplash.com/photo-1628151015968-3a4429e9ef04?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8QklUQ09JTnxlbnwwfHwwfHx8MA%3D%3Ds"},
+  {id: 43, name: "Buy News Network", price: 5000000000, category: "acquisitions", img: "https://plus.unsplash.com/premium_photo-1688561384438-bfa9273e2c00?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bmV3cyUyMG5ldHdvcmt8ZW58MHx8MHx8fDA%3D"},
+  {id: 44, name: "Buy Airline Company", price: 10000000000, category: "acquisitions", img: "https://images.unsplash.com/photo-1569629743817-70d8db6c323b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YWlybGluZXxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 45, name: "Buy Burj Al-Arab", price: 2000000000, category: "acquisitions", img: "https://images.unsplash.com/photo-1688671525781-d9447cf1abd2?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+  {id: 46, name: "Buy ISS", price: 15000000000, category: "acquisitions", img: "https://images.unsplash.com/photo-1614314007212-0257d6e2f7d8?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8SW50ZXJuYXRpb25hbCUyMFNwYWNlJTIwU3RhdGlvbnxlbnwwfHwwfHx8MA%3D%3D"}, 
+  {id: 47, name: "Buy Youtube Company", price: 100000000000, category: "acquisitions", img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8eW91dHViZSUyMG9maWNlfGVufDB8fDB8fHww"}, 
+  {id: 48, name: "Buy Google Company", price: 1000000000000, category: "acquisitions", img: "https://images.unsplash.com/photo-1688235142578-c4e1523c6347?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGdvb2dsZXxlbnwwfHwwfHx8MA%3D%3D"},  
+  
+// CATEGORY: WORLD
+  {id: 49, name: "End World Huger (1 Year)", price: 5000000000, category: "world", img: "https://images.unsplash.com/photo-1694286068158-836b3aec0599?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fFdvcmxkJTIwSHVuZ2VyfGVufDB8fDB8fHww"},
+  {id: 50, name: "Reforestation Project", price: 100000000, category: "world", img: "https://plus.unsplash.com/premium_photo-1681140560806-928e8b9a9a20?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGxhbnRpbmclMjB0cmVlfGVufDB8fDB8fHww"},
+  {id: 51, name: "Ocean Cleanup Initiative", price: 5000000, category: "world", img: "https://images.unsplash.com/photo-1468581264429-2548ef9eb732?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8b2NlYW58ZW58MHx8MHx8fDA%3D"},
+  {id: 52, name: "Medical Research Grant", price: 1000000000, category: "world", img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80"},
+  {id: 53, name: "National Green Energy Grid", price: 20000000000, category: "world", img: "https://images.unsplash.com/photo-1759310378259-fc64bec619dc?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8R3JlZW4lMjBFbmVyZ3klMjBHcmlkJTIwZm9yJTIwYSUyME5hdGlvbnxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 54, name: "Clean Water Infrastructure", price: 5000000000, category: "world", img: "https://images.unsplash.com/photo-1601662583164-1c61cb71b182?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHdhdGVyJTIwcG9vciUyMGNvdW50cnl8ZW58MHx8MHx8fDA%3D"},
+
+  // CATEGORY: SERVICES 
+  {id: 55, name: "Private Driver (Annual)", price: 80000, category: "service", img: "https://images.unsplash.com/photo-1516862523118-a3724eb136d7?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZHJpdmVyfGVufDB8fDB8fHww"},
+  {id: 56, name: "Billionaire Insurance", price: 500000, category: "service", img: "https://plus.unsplash.com/premium_photo-1726862767644-4b0f03d0fdf4?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bGlmZSUyMGluc3VyYW5jZXxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 57, name: "Private Chef (Annual)", price: 120000, category: "service", img: "https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGNoZWZ8ZW58MHx8MHx8fDA%3D"},
+  {id: 58, name: "Superyacht Crew/Maint (Annual)", price: 1000000, category: "service", img: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400&auto=format&fit=crop&q=60"},
+  {id: 59, name: "Bunker Operations Team", price: 150000, category: "service", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop&q=60"},
+  {id: 60, name: "Personal Security Team (Annual)", price: 200000, category: "service", img: "https://images.pexels.com/photos/14669433/pexels-photo-14669433.jpeg"},
+  {id: 61, name: "Private Medical Concierge", price: 100000, category: "service", img: "https://images.pexels.com/photos/10827916/pexels-photo-10827916.jpeg"},
+  {id: 62, name: "Executive Assistant (Annual)", price: 90000, category: "service", img: "https://images.pexels.com/photos/8867374/pexels-photo-8867374.jpeg"},
+
+// CATEGORY: ❓
+  {id: 63, name: "Waste Money for Fun", price: 10000, category: "wasting", img: "https://images.unsplash.com/photo-1579808988821-1f3d37fa50e5?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fG1vbmV5JTIwcm9sbHxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 64, name: "Personal Advertising", price: 25000, category: "wasting", img: "https://images.unsplash.com/photo-1513757378314-e46255f6ed16?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGFkfGVufDB8fDB8fHww"},
+  {id: 65, name: "Antimatter (1 gram) MOST EXPENSIVE", price: 62500000000000, category: "wasting", img: "https://images.pexels.com/photos/14314635/pexels-photo-14314635.jpeg"},
+  {id: 66, name: "Make Beggar Rich", price: 5000000, category: "wasting", img: "https://images.pexels.com/photos/3831181/pexels-photo-3831181.jpeg"},
+  {id: 67, name: "Make Squid Game", price: 37000000, category: "wasting", img: "https://images.unsplash.com/photo-1634309490604-1270c0d486e8?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3F1aWQlMjBnYW1lfGVufDB8fDB8fHww"},
+  {id: 68, name: "Make Your Statue", price: 1000000, category: "wasting", img: "https://images.unsplash.com/photo-1544609569-2e64f14008f8?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fHN0YXR1ZXxlbnwwfHwwfHx8MA%3D%3D"},
+  {id: 69, name: "Buy Robot Dog", price: 75000, category: "wasting", img: "https://images.pexels.com/photos/29393024/pexels-photo-29393024.jpeg"},
+  {id: 70, name: "Rest In Beaty", price: 15000, category: "wasting", img: "https://images.pexels.com/photos/35546154/pexels-photo-35546154.jpeg"} 
+
+];
+
+items.forEach(item => { ownedQuantities[item.id] = 0; });
+
+function renderInventory() {
+  const grid = document.getElementById("inventory-grid");
+  grid.innerHTML = "";
+
+  const filteredItems = items.filter(item => {
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+    if (searchQuery) return matchesSearch; 
+    return item.category === currentCategory;
+  });
+
+  if (filteredItems.length === 0) {
+    grid.innerHTML = `<div class="no-results">Nothing found. Try a different search!</div>`;
+    return;
+  }
+
+  filteredItems.forEach(item => {
+    const qty = ownedQuantities[item.id] || 0;
+    const card = document.createElement("div");
+    card.className = "card";
+    const isOneTime = item.id === 82 || item.id === 85;
+    card.innerHTML = `
+      <div class="item-img">
+        <div class="owned-badge ${qty > 0 ? 'visible' : ''}" id="badge-${item.id}">x${qty}</div>
+        <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Simple_Monitor.svg/800px-Simple_Monitor.svg.png'">
+      </div>
+      <div class="item-content">
+        <div class="item-name">${item.name}</div>
+        <div class="item-price">$${item.price.toLocaleString()}</div>
+        <div class="item-price-full">Asset Valuation</div>
+        <div class="action-buttons">
+          <button class="btn btn-return" onclick="sellAsset(${item.id})">Sell</button>
+          <input type="number" class="count-input" id="input-${item.id}" value="${qty}" oninput="inputAssetCount(${item.id}, this.value)" min="0" ${isOneTime ? 'max="1"' : ''}>
+          <button class="btn btn-buy" onclick="buyAsset(${item.id})">Buy</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// Function to update the DOM without redrawing everything, keeping text input smooth!
+function updateDOM() {
+  const bankElement = document.getElementById("bank");
+  bankElement.textContent = `$${balance.toLocaleString()}`;
+     
+  if (balance < TOTAL * 0.15) {
+    bankElement.classList.add("danger");
+  } else {
+    bankElement.classList.remove("danger");
+  }
+
+  buildLiveBill();
+
+  // Update Specific Inputs and Badges
+  items.forEach(item => {
+    const inputElement = document.getElementById(`input-${item.id}`);
+    const badgeElement = document.getElementById(`badge-${item.id}`);
+    const qty = ownedQuantities[item.id] || 0;
+
+    // Only update the input value if the user isn't actively typing in it
+    if (inputElement && document.activeElement !== inputElement) {
+        inputElement.value = qty;
+    }
+    
+    // Update Badge
+    if (badgeElement) {
+        badgeElement.textContent = `x${qty}`;
+        if (qty > 0) {
+            badgeElement.classList.add('visible');
+        } else {
+            badgeElement.classList.remove('visible');
+        }
+    }
+  });
+}
+
+function buyAsset(id) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+  if ((id === 82 || id === 85) && (ownedQuantities[id] || 0) >= 1) {
+    triggerAlertShake();
+    return;
+  }
+  if (balance >= item.price) {
+    balance -= item.price;
+    ownedQuantities[id] = (ownedQuantities[id] || 0) + 1;
+    updateDOM();
+  } else {
+    triggerAlertShake();
+  }
+}
+
+function sellAsset(id) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+  if (ownedQuantities[id] > 0) {
+    balance += item.price;
+    ownedQuantities[id]--;
+    updateDOM();
+  }
+}
+
+function inputAssetCount(id, inputVal) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+  
+  let requestedQty = inputVal === "" ? 0 : parseInt(inputVal);
+  if (isNaN(requestedQty) || requestedQty < 0) requestedQty = 0;
+
+  if ((id === 82 || id === 85) && requestedQty > 1) {
+    requestedQty = 1;
+    const inputElement = document.getElementById(`input-${id}`);
+    if (inputElement) inputElement.value = 1;
+  }
+
+  const currentQty = ownedQuantities[id] || 0;
+  const delta = requestedQty - currentQty;
+  const totalCost = delta * item.price;
+
+  if (totalCost <= balance) {
+    ownedQuantities[id] = requestedQty;
+    balance -= totalCost;
+    updateDOM();
+  } else {
+    // Math to clamp to max possible units afforded
+    const affordableUnits = Math.floor(balance / item.price);
+    let allowedUnits = currentQty + affordableUnits;
+    if ((id === 82 || id === 85) && allowedUnits > 1) {
+      allowedUnits = 1;
+    }
+    const actualDelta = allowedUnits - currentQty;
+    ownedQuantities[id] = allowedUnits;
+    balance -= actualDelta * item.price;
+    
+    // Force input field to show the max possible amount since they tried to exceed the limit
+    const inputElement = document.getElementById(`input-${id}`);
+    if(inputElement) inputElement.value = ownedQuantities[id];
+    
+    updateDOM();
+    triggerAlertShake();
+  }
+}
+
+/* INSTANT PORTFOLIO CLEAR AND RESET WALLET BALANCE */
+function resetSimulation() {
+  if (balance === TOTAL) return;
+  if (confirm("Are you sure you want to clean your portfolio and return all of cash?")) {
+    balance = TOTAL;
+    items.forEach(item => { ownedQuantities[item.id] = 0; });
+    
+    // Force all inputs to clear back to 0
+    items.forEach(item => {
+      const inputElement = document.getElementById(`input-${item.id}`);
+      if(inputElement) inputElement.value = 0;
+    });
+    
+    updateDOM();
+  }
+}
+
+function buildLiveBill() {
+  const billContainer = document.getElementById("bill-body");
+  const parsedPurchases = items.filter(item => ownedQuantities[item.id] > 0);
+
+  if (parsedPurchases.length === 0) {
+    billContainer.innerHTML = `<div class="bill-empty">Nothing bought yet. Start spending! 💸</div>`;
+    return;
+  }
+
+  let tableStructure = `
+    <div class="bill-responsive-wrap">
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>Asset Details</th>
+            <th style="text-align: center;">Qty</th>
+            <th style="text-align: right;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+  let aggregateSpent = 0;
+  parsedPurchases.forEach(item => {
+    const qty = ownedQuantities[item.id];
+    const subtotal = item.price * qty;
+    aggregateSpent += subtotal;
+    tableStructure += `
+      <tr>
+        <td>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <img src="${item.img}" class="bill-thumb" alt="${item.name}" loading="lazy" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Simple_Monitor.svg/800px-Simple_Monitor.svg.png'">
+            <div>
+              <div class="bill-item-name">${item.name}</div>
+              <div class="bill-item-unit">$${item.price.toLocaleString()}</div>
+            </div>
+          </div>
+        </td>
+        <td class="bill-qty" style="text-align: center;">x${qty}</td>
+        <td class="bill-total-cell" style="text-align: right;">$${subtotal.toLocaleString()}</td>
+      </tr>
+    `;
+  });
+
+  tableStructure += `
+        </tbody>
+      </table>
+    </div>
+    <div class="bill-grand">
+      <div class="bill-grand-label">Total Liquidated Cash</div>
+      <div class="bill-grand-value">$${aggregateSpent.toLocaleString()}</div>
+    </div>
+  `;
+  billContainer.innerHTML = tableStructure;
+}
+
+function filterItems() {
+  searchQuery = document.getElementById("search-input").value;
+  renderInventory();
+}
+
+function changeCategory(catId, element) {
+  currentCategory = catId;
+  document.getElementById("search-input").value = "";
+  searchQuery = "";
+     
+  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+  element.classList.add("active");
+   
+  renderInventory();
+}
+
+function triggerAlertShake() {
+  const bankElement = document.getElementById("bank");
+  bankElement.style.animation = "shake 0.3s ease-in-out";
+  bankElement.addEventListener("animationend", () => {
+    bankElement.style.animation = "";
+  }, { once: true });
+}
+
+// Initial Render
+renderInventory();
+updateDOM();
+</script>
+</body>
+</html>
