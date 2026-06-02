@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spend as a Billionaire - Selection Menu</title>
+
+<style>
+:root{
+    --bg-color:#121212;
+    --card-bg:#1e1e1e;
+    --text-color:#ffffff;
+    --text-muted:#b3b3b3;
+    --accent-color:#1db954;
+    --accent-hover:#1ed760;
+    --input-bg:#2a2a2a;
+}
+
+html{ scroll-behavior:smooth; }
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar{ width:12px; }
+::-webkit-scrollbar-track{ background:#0d0d0d; }
+::-webkit-scrollbar-thumb{ background:#1db954; border-radius:20px; border:2px solid #0d0d0d; }
+::-webkit-scrollbar-thumb:hover{ background:#1ed760; }
+
+*{
+    scrollbar-width:thin;
+    scrollbar-color:#1db954 #0d0d0d;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:var(--bg-color);
+    color:var(--text-color);
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+header{
+    position:relative;
+    text-align:center;
+    margin-bottom:40px;
+    max-width:1100px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+h1{ font-size:3rem; margin-bottom:10px; }
+.subtitle{ color:var(--text-muted); font-size:1.1rem; }
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* CARDS */
+.card{
+    background:var(--card-bg);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid transparent;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:var(--accent-color);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:15px;
+    border:4px solid rgba(255,255,255,0.1);
+}
+
+.card h2{ margin-bottom:10px; font-size:1.5rem; }
+.card p{ color:var(--accent-color); font-weight:bold; font-size:1.1rem; }
+
+/* CUSTOM AMOUNT */
+.custom-amount{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg, #1e1e1e, #141414);
+    max-width:950px;
+    margin:40px auto 0;
+    padding:45px;
+    border-radius:30px;
+    text-align:center;
+    border:2px solid rgba(29,185,84,0.25);
+    box-shadow:0 0 30px rgba(29,185,84,0.12), inset 0 0 20px rgba(255,255,255,0.03);
+}
+
+.custom-header h3{ font-size:2.2rem; margin-bottom:10px; }
+.custom-header p{ color:var(--text-muted); margin-bottom:35px; font-size:1rem; }
+
+.glow-dot{
+    width:15px;
+    height:15px;
+    background:var(--accent-color);
+    display:inline-block;
+    border-radius:50%;
+    margin-bottom:15px;
+    box-shadow:0 0 20px var(--accent-color);
+    animation:pulse 1.6s infinite;
+}
+
+@keyframes pulse{
+    0%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.5); opacity:0.5; }
+    100%{ transform:scale(1); opacity:1; }
+}
+
+.input-wrapper{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.dollar-sign{
+    position:absolute;
+    left:calc(50% - 240px);
+    color:var(--accent-color);
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+input{
+    padding:18px 20px 18px 45px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:#0f0f0f;
+    color:white;
+    width:360px;
+    font-size:1.1rem;
+    border:2px solid transparent;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+input:focus{
+    border-color:var(--accent-color);
+    transform:scale(1.02);
+    box-shadow:0 0 20px rgba(29,185,84,0.35);
+}
+
+/* REMOVE CHROME, SAFARI, EDGE, OPERA SPIN BUTTONS */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* REMOVE FIREFOX SPIN BUTTONS */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+button{
+    background:linear-gradient(135deg, #1db954, #14a44d);
+    color:white;
+    border:none;
+    padding:18px 28px;
+    border-radius:18px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(29,185,84,0.25);
+}
+
+button:hover{
+    background:linear-gradient(135deg, #1ed760, #18c75f);
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 15px 35px rgba(29,185,84,0.4);
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    padding:30px 20px;
+    color:var(--text-muted);
+    border-top:1px solid rgba(255,255,255,0.08);
+    background:#0f0f0f;
+    border-radius:20px;
+    max-width:1100px;
+    margin:auto;
+}
+.footer span{ color:var(--accent-color); font-weight:bold; }
+
+@media(max-width:768px){
+    h1{ font-size:2.2rem; }
+    .custom-amount{ padding:30px 20px; }
+    .custom-header h3{ font-size:1.7rem; }
+    input{ width:100%; max-width:320px; }
+    .dollar-sign{ left:20px; top:18px; }
+    .input-wrapper{ flex-direction:column; }
+    button{ width:100%; max-width:320px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Spend as a Billionaire</h1>
+    <p class="subtitle">What would you buy if you had billions?</p>
+</header>
+
+<div class="grid">
+    <div class="card" onclick="window.location.href='elon-musk-spendasabillionaire.html'">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg" alt="Elon Musk">
+        <h2>Elon Musk</h2>
+        <p>$700,000,000,000</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='file:///C:/Users/SHAFIQ/Documents/FunSite/html/jeff-bezos-spendasbillionaire.html'">
+        <img src="data:image/jpeg;base64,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" alt="Jeff Bezos">
+        <h2>Jeff Bezos</h2>
+        <p>$200,000,000,000</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='file:///C:/Users/SHAFIQ/Documents/FunSite/html/bill-gates-spendasbillionaire.html'">
+        <img src="data:image/jpeg;base64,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" alt="Bill Gates">
+        <h2>Bill Gates</h2>
+        <p>$130,000,000,000</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='file:///C:/Users/SHAFIQ/Documents/FunSite/html/mark-juckerberg-spendasbillionaire.html'">
+        <img src="data:image/jpeg;base64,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" alt="Mark Zuckerberg">
+        <h2>Mark Zuckerberg</h2>
+        <p>$170,000,000,000</p>
+    </div>
+</div>
+
+<div class="custom-amount">
+    <div class="custom-header">
+        <span class="glow-dot"></span>
+        <h3>ENTER YOUR OWN WORTH</h3>
+        <p>Enter your worth and start spending your own money.</p>
+    </div>
+    <div class="input-wrapper">
+        <span class="dollar-sign">$</span>
+        <input type="number" id="customPrice" placeholder="1000000000" min="1">
+        <button onclick="selectCustom()">🚀 Start Spending</button>
+    </div>
+</div>
+
+
+<footer class="footer">
+    <p>© 2026 <span>Spend as a Billionaire</span> • Build by FunSite</p>
+</footer>
+
+<script>
+function selectCustom(){
+    const amount = document.getElementById("customPrice").value;
+    if(amount && amount > 0){
+        // Redirects directly to the custom shop layout below using the correct filename
+        window.location.href = "file:///C:/Users/SHAFIQ/Documents/FunSite/html/costm-buget-spendasbillionaire.html?budget=" + amount;
+    }else{
+        alert("Please enter a valid amount greater than 0.");
+    }
+}
+</script>
+</body>
+</html>
